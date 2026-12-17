@@ -30,7 +30,7 @@ export const projects: Project[] = [
     architecture: 'A Next.js frontend calls a FastAPI service that reads GitHub data and analyzes import relationships. Analyses are cached against repository and commit IDs through SQLAlchemy.',
     challenge: 'Static analysis can leave imports unresolved. The graph marks those edges explicitly, and the dashboard reports partial coverage.',
     status: 'Public demo', future: 'Expand static dependency resolution across additional languages.',
-    repo: git + '/REPOMIND', demo: 'https://repomind-2u64.vercel.app/',
+    repo: git + '/REPOMIND', demo: 'https://repomind-2u64.vercel.app/', image: '/projects/repomind.webp',
   },
   {
     slug: 'quantengine', name: 'QuantEngine AI', category: 'AI & research', tone: 'cyan',

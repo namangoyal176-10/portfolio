@@ -47,7 +47,7 @@ export function Header() {
   }, []);
   return <header className="site-header">
     <div className="wrap header-inner">
-      <Link href="/" className="brand" aria-label={portfolio.name + ' home'} onClick={() => setSelected('')}><span className="mark">{portfolio.initials}</span><span>Naman<span className="brand-dot">.</span></span></Link>
+      <Link href="/" className="brand" onClick={() => setSelected('')}><span className="mark" aria-hidden="true">{portfolio.initials}</span><span>Naman<span className="brand-dot">.</span></span></Link>
       <nav aria-label="Primary" className="desktop-nav">{navigation.map(({ label, href }) => <Link key={href} href={href} data-active={href === pathname || (pathname === '/' && href === selected)} onClick={() => setSelected(href)}>{label}</Link>)}</nav>
       <div className="header-actions">
         <button type="button" className="key-button" onClick={openPalette} aria-label="Open command palette"><Command size={15} /><span>K</span></button>

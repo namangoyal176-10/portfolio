@@ -259,3 +259,9 @@ h1 > span, h2 > span, .brand-dot { color: var(--accent-strong); }
   .mobile-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 22px 15px; border-top: 1px solid var(--line); }
   .mobile-nav a { padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
 }
+@media (min-width: 671px) {
+  .project-grid > div:last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+  .project-grid > div:last-child:nth-child(odd):not(:first-child) .project-card { display: grid; grid-template-columns: 1fr 1fr; }
+  .project-grid > div:last-child:nth-child(odd):not(:first-child) .project-visual { border-bottom: 0; border-right: 1px solid var(--line); }
+  .project-grid > div:last-child:nth-child(odd):not(:first-child) .card-body { align-content: center; }
+}
