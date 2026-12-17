@@ -1,0 +1,37 @@
+name: Portfolio checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Screenshots and Lighthouse
+        if: always()
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3176 &
+          for i in $(seq 1 25); do
+            if curl --silent --fail http://127.0.0.1:3176/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/capture.mjs
+          CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()") \
+            npx lighthouse http://127.0.0.1:3176/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=artifacts/lighthouse.json --quiet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-verification
+          path: artifacts/
